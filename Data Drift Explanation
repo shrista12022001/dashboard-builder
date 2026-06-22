@@ -1,0 +1,29 @@
+# Handling Data Drift in Production
+
+If connected to a live production stream, data drift would be handled using multiple safeguards:
+
+1. Schema Validation
+
+   * Validate every API response using Zod before rendering.
+
+2. Type Guards
+
+   * Reject malformed or incomplete records.
+
+3. Monitoring
+
+   * Track validation failures and unusual data distributions.
+
+4. Fallback Rendering
+
+   * Display graceful error states when data does not match expected formats.
+
+5. Versioned Contracts
+
+   * Maintain versioned API schemas to prevent breaking changes between frontend and backend.
+
+6. Alerting
+
+   * Trigger alerts when validation failures exceed defined thresholds.
+
+This approach ensures resilience while maintaining dashboard availability.
